@@ -5,8 +5,8 @@ A Python app that runs in the terminal and lets you buy and sell shares with pre
 ## Progress
 
 - [x] Stock class
-- [ ] Portfolio class
-- [ ] Save and load with JSON
+- [x] Portfolio class
+- [x] Save and load with JSON
 - [ ] Tests
 
 ## How to run
