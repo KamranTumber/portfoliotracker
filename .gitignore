@@ -1,0 +1,11 @@
+portfolio.json
+
+__pycache__/
+*.pyc
+
+venv/
+.venv/
+
+.DS_Store
+Thumbs.db
+.vscode/
