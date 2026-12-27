@@ -1,0 +1,38 @@
+from stock import Stock
+
+class Portfolio:
+    def __init__(self, cash):
+        self.cash = cash
+        self.stocks = {}
+
+    def buy_stock(self, name, price, amount):
+        if amount <= 0:
+            raise ValueError("Amount must be more than 0")
+
+        total_cost = price * amount
+        if total_cost > self.cash:
+            raise ValueError("Not enough cash to buy stock")
+
+        if name in self.stocks:
+            stock = self.stocks[name]
+            stock.price = price
+        else:
+            stock = Stock(name, price, 0)
+            self.stocks[name] = stock
+
+        stock.buy(amount)
+        self.cash -= total_cost
+
+    def sell_stock(self, name, amount):
+        stock = self.stocks.get(name)
+        if not stock:
+            raise ValueError("Stock not in portfolio")
+        stock.sell(amount)
+        total_revenue = stock.price * amount
+        self.cash += total_revenue
+        if stock.quantity == 0:
+           del self.stocks[stock.name]
+
+    def total_value(self):
+        total_stock_value = sum(stock.value() for stock in self.stocks.values())
+        return self.cash + total_stock_value

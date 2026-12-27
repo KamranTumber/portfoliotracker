@@ -14,7 +14,7 @@ class Stock:
 
     def sell(self, amount):
         if amount <= 0 or amount > self.quantity:
-            raise ValueError("Not enough stock to sell")
+            raise ValueError("Invalid sell amount")
         self.quantity -= amount
 
 apple = Stock("Apple", 150, 10)
