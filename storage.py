@@ -23,7 +23,3 @@ def load_portfolio(filename):
     except FileNotFoundError:
         return Portfolio(1000)  # Start with $1000 if no saved portfolio exists
 
-try:
-    portfolio = load_portfolio("portfolio.json")
-except FileNotFoundError:
-    portfolio = Portfolio(1000)  # Start with $1000 if no saved portfolio exists

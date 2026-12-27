@@ -17,4 +17,4 @@ class Stock:
             raise ValueError("Invalid sell amount")
         self.quantity -= amount
 
-apple = Stock("Apple", 150, 10)
+
