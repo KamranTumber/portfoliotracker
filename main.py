@@ -1,4 +1,5 @@
 from storage import load_portfolio, save_portfolio
+from prices import get_price
 
 FILENAME = "portfolio.json"
 
@@ -24,24 +25,37 @@ while True:
     elif choice == "2":
         try:
             name = input("Stock name: ").strip().upper()
-            price = float(input("Price: "))
+            price = get_price(name)
+            print(f"{name} is ${price:.2f} a share")
             amount = int(input("Amount: "))
-            portfolio.buy_stock(name, price, amount)
-            save_portfolio(portfolio, FILENAME)
-            print(f"Bought {amount} {name}")
-        except ValueError as error:
+            print(f"Total: ${price * amount:.2f}")
+            confirm = input("Confirm? y/n: ").strip().lower()
+            if confirm == "y":
+                portfolio.buy_stock(name, price, amount)
+                save_portfolio(portfolio, FILENAME)
+                print(f"Bought {amount} {name}")
+            else:
+                print("Purchase cancelled.")
+        except (ValueError) as error:
             print(f"Couldn't buy: {error}")
 
     elif choice == "3":
         try:
             name = input("Stock name: ").strip().upper()
-            price = float(input("Price: "))
+            price = get_price(name)
+            print(f"{name} is ${price:.2f} a share")
             amount = int(input("Amount: "))
-            portfolio.sell_stock(name, price, amount)
-            save_portfolio(portfolio, FILENAME)
-            print(f"Sold {amount} {name}")
-        except ValueError as error:
-            print(f"Couldn't sell: {error}")
+            print(f"Total: ${price * amount:.2f}")
+            confirm = input("Confirm? y/n: ").strip().lower()
+            if confirm == "y":
+                portfolio.sell_stock(name, price, amount)
+                save_portfolio(portfolio, FILENAME)
+                print(f"Sold {amount} {name}")
+            else:
+                print("Sale cancelled.")
+        except (ValueError) as error:
+                print(f"Couldn't buy: {error}")
+
 
     elif choice == "4":
         print("Goodbye!")
