@@ -23,12 +23,15 @@ class Portfolio:
         stock.buy(amount)
         self.cash -= total_cost
 
-    def sell_stock(self, name, amount):
+    def sell_stock(self, name, price, amount):
         stock = self.stocks.get(name)
+        if amount <= 0 or price <= 0:
+            raise ValueError("Amount and price must be positive")
         if not stock:
             raise ValueError("Stock not in portfolio")
         stock.sell(amount)
-        total_revenue = stock.price * amount
+        stock.price = price
+        total_revenue = price * amount
         self.cash += total_revenue
         if stock.quantity == 0:
            del self.stocks[stock.name]

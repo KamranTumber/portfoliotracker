@@ -34,8 +34,9 @@ while True:
     elif choice == "3":
         try:
             name = input("Stock name: ").strip().upper()
+            price = float(input("Price: "))
             amount = int(input("Amount: "))
-            portfolio.sell_stock(name, amount)
+            portfolio.sell_stock(name, price, amount)
             save_portfolio(portfolio, FILENAME)
             print(f"Sold {amount} {name}")
         except ValueError as error:
