@@ -1,5 +1,7 @@
 import json
-
+import csv
+import os
+from datetime import datetime
 from portfolio import Portfolio
 from stock import Stock
 
@@ -21,5 +23,14 @@ def load_portfolio(filename):
             portfolio.stocks[name] = stock
         return portfolio
     except FileNotFoundError:
-        return Portfolio(1000)  # Start with $1000 if no saved portfolio exists
+        return Portfolio(1000)  
+
+def save_trade(filename, side, symbol, amount, price):
+    is_new = not os.path.exists(filename)
+    with open(filename, "a", newline="") as f:
+        writer = csv.writer(f)
+        if is_new:
+            writer.writerow(["time", "side", "symbol", "amount", "price"])
+        time = datetime.now().isoformat(timespec="seconds")
+        writer.writerow([time, side, symbol, amount, price])
 

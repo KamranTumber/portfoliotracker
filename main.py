@@ -1,7 +1,8 @@
-from storage import load_portfolio, save_portfolio
+from storage import load_portfolio, save_portfolio, save_trade
 from prices import get_price
 
 FILENAME = "portfolio.json"
+TRADES = "trades.csv"
 
 portfolio = load_portfolio(FILENAME)
 print("Welcome to the Portfolio Manager!")
@@ -18,9 +19,14 @@ while True:
         print(f"Cash: ${portfolio.cash:.2f}")
         print("Stocks:")
         for stock in portfolio.stocks.values():
-            print(f"  {stock.name}: {stock.quantity} shares at ${stock.price:.2f} each")
+            try:
+                stock.price = get_price(stock.name)
+            except ValueError as error:
+                print(f"Using old price for {stock.name}: {error}")
+            print(f"  {stock.name}: {stock.quantity} shares at ${stock.price:.2f} each, paid ${stock.avg_cost:.2f}, profit ${stock.profit():.2f}")
         print(f"Total value: ${portfolio.total_value():.2f}")
         print(f"Profit: ${portfolio.profit():.2f}")
+        
 
     elif choice == "2":
         try:
@@ -33,6 +39,7 @@ while True:
             if confirm == "y":
                 portfolio.buy_stock(name, price, amount)
                 save_portfolio(portfolio, FILENAME)
+                save_trade(TRADES, "BUY", name, amount, price)
                 print(f"Bought {amount} {name}")
             else:
                 print("Purchase cancelled.")
@@ -50,12 +57,12 @@ while True:
             if confirm == "y":
                 portfolio.sell_stock(name, price, amount)
                 save_portfolio(portfolio, FILENAME)
+                save_trade(TRADES, "SELL", name, amount, price)
                 print(f"Sold {amount} {name}")
             else:
                 print("Sale cancelled.")
         except (ValueError) as error:
-                print(f"Couldn't buy: {error}")
-
+                print(f"Couldn't sell: {error}")
 
     elif choice == "4":
         print("Goodbye!")
