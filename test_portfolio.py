@@ -30,3 +30,7 @@ class TestPortfolio(unittest.TestCase):
 
     def test_average_cost(self):
         portfolio = Portfolio(1000)
+        portfolio.buy_stock("AAPL", 100, 2)
+        portfolio.buy_stock("AAPL", 130, 1)
+        assert portfolio.stocks["AAPL"].avg_cost == 110
+        assert portfolio.profit() == 60
