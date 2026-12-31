@@ -6,8 +6,8 @@ class Portfolio:
         self.stocks = {}
 
     def buy_stock(self, name, price, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be more than 0")
+        if amount <= 0 or price <= 0:
+            raise ValueError("Amount and price must be positive")
 
         total_cost = price * amount
         if total_cost > self.cash:
