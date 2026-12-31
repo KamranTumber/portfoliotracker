@@ -19,6 +19,7 @@ while True:
         for stock in portfolio.stocks.values():
             print(f"  {stock.name}: {stock.quantity} shares at ${stock.price:.2f} each")
         print(f"Total value: ${portfolio.total_value():.2f}")
+        print(f"Profit: ${portfolio.profit():.2f}")
 
     elif choice == "2":
         try:

@@ -16,6 +16,7 @@ class Portfolio:
         if name in self.stocks:
             stock = self.stocks[name]
             stock.price = price
+            stock.avg_cost = (stock.avg_cost * stock.quantity + price * amount) / (stock.quantity + amount)
         else:
             stock = Stock(name, price, 0)
             self.stocks[name] = stock
@@ -39,3 +40,6 @@ class Portfolio:
     def total_value(self):
         total_stock_value = sum(stock.value() for stock in self.stocks.values())
         return self.cash + total_stock_value
+
+    def profit(self):
+        return sum(stock.profit() for stock in self.stocks.values())

@@ -1,7 +1,6 @@
 from portfolio import Portfolio
 import unittest
 
-
 class TestPortfolio(unittest.TestCase):
     def test_buy_stock(self):
         portfolio = Portfolio(1000)
@@ -22,3 +21,12 @@ class TestPortfolio(unittest.TestCase):
         portfolio = Portfolio(1000)
         portfolio.buy_stock("AAPL", 150, 2)
         assert portfolio.total_value() == 1000
+
+    def test_profit(self):
+        portfolio = Portfolio(1000)
+        portfolio.buy_stock("AAPL", 110, 2)
+        portfolio.sell_stock("AAPL", 160, 1)
+        assert portfolio.profit() == 50
+
+    def test_average_cost(self):
+        portfolio = Portfolio(1000)
