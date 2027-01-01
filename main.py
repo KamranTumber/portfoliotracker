@@ -5,9 +5,7 @@ TRADES = "trades.csv"
 
 portfolio = load_portfolio(TRADES)
 
-FILENAME = "portfolio.json"
 
-portfolio = load_portfolio(FILENAME)
 print("Welcome to the Portfolio Manager!")
 
 while True:
