@@ -1,21 +1,30 @@
-# Portfolio Tracker
+# Paper Trading app
 
-A Python app that runs in the terminal and lets you buy and sell shares with pretend money. I'm building it to learn classes and testing.
-Also just a little project to get into OOP(Object Oriented Programming)
+A Python app that runs in the terminal and lets you buy and sell shares with "paper" money (fake money).
+Formerly known as portfolio tracker, now a paper trading app that utilises yfinance to let users trade in real time 
 ## Progress
 
-Finished as of 12/27/2026 17:00 GMT.
-I might add an API to get REAL stock prices or maybe add fake stocks with realistic prices: e.g. a class named stock with apple (with a median price for 2026) 
-or something like that because I don't want to risk my API getting leaked :D. If someone has a fix for that I will 100% consider
+Renamed, Recoded and Rebranded under github.com/kamrantumber/paper_trade_app
+formerly portfoliotracker.
+now updated to not trade pretend stocks and instead be able to trade NASDAQ/NYSE and other USD exchanges in real time.
 
 ## How to run
 
-You need Python 3. There is nothing else to install.
+You need Python 3 and an internet connection for live prices. You don't need an API key.
 
 ```
-git clone https://github.com/kamrantumber/portfoliotracker.git
-cd portfoliotracker
+git clone https://github.com/kamrantumber/paper_trade_app.git
+cd paper_trade_app
+pip install -r requirements.txt
 python main.py
+```
+
+You start with $10,000 of pretend money. Your trades are saved in `trades.csv`, so delete that file if you want to start again.
+
+To run the tests:
+
+```
+python -m unittest
 ```
 
 ## License
