@@ -39,3 +39,9 @@ def save_trade(filename, side, symbol, amount, price):
         time = datetime.now().isoformat(timespec="seconds")
         writer.writerow([time, side, symbol, amount, price])
 
+def load_trades(filename):
+    try:
+        with open(filename, newline="") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []

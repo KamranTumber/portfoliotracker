@@ -1,4 +1,4 @@
-from storage import load_portfolio, save_trade
+from storage import load_portfolio, save_trade, load_trades
 from prices import get_price
 
 TRADES = "trades.csv"
@@ -13,7 +13,8 @@ while True:
     print("1. View portfolio")
     print("2. Buy")
     print("3. Sell")
-    print("4. Exit")
+    print("4. View trade history")
+    print("5. Exit")
     choice = input("Enter your choice: ").strip()
 
     if choice == "1":
@@ -64,6 +65,13 @@ while True:
                 print(f"Couldn't sell: {error}")
 
     elif choice == "4":
+        print("Trade history:")
+        for trade in load_trades(TRADES):
+            print(f"{trade['time']}: {trade['side']} {trade['amount']} {trade['symbol']} at ${trade['price']}")
+        if not load_trades(TRADES):
+            print("No trades found.")
+
+    elif choice == "5":
         print("Goodbye!")
         break
 
