@@ -1,8 +1,11 @@
-from storage import load_portfolio, save_portfolio, save_trade
+from storage import load_portfolio, save_trade
 from prices import get_price
 
-FILENAME = "portfolio.json"
 TRADES = "trades.csv"
+
+portfolio = load_portfolio(TRADES)
+
+FILENAME = "portfolio.json"
 
 portfolio = load_portfolio(FILENAME)
 print("Welcome to the Portfolio Manager!")
@@ -38,7 +41,6 @@ while True:
             confirm = input("Confirm? y/n: ").strip().lower()
             if confirm == "y":
                 portfolio.buy_stock(name, price, amount)
-                save_portfolio(portfolio, FILENAME)
                 save_trade(TRADES, "BUY", name, amount, price)
                 print(f"Bought {amount} {name}")
             else:
@@ -56,7 +58,6 @@ while True:
             confirm = input("Confirm? y/n: ").strip().lower()
             if confirm == "y":
                 portfolio.sell_stock(name, price, amount)
-                save_portfolio(portfolio, FILENAME)
                 save_trade(TRADES, "SELL", name, amount, price)
                 print(f"Sold {amount} {name}")
             else:
